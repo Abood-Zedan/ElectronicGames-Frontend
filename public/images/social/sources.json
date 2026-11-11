@@ -1,0 +1,9 @@
+{
+  "library": "Simple Icons",
+  "version": "14.0.0",
+  "sources": {
+    "facebook.svg": "https://raw.githubusercontent.com/simple-icons/simple-icons/14.0.0/icons/facebook.svg",
+    "instagram.svg": "https://raw.githubusercontent.com/simple-icons/simple-icons/14.0.0/icons/instagram.svg",
+    "tiktok.svg": "https://raw.githubusercontent.com/simple-icons/simple-icons/14.0.0/icons/tiktok.svg"
+  }
+}

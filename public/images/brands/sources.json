@@ -1,0 +1,94 @@
+[
+  {
+    "brand": "PlayStation",
+    "filename": "playstation.png",
+    "source": "https://blog.playstation.com/tachyon/2019/03/pslogo.png",
+    "status": "valid",
+    "existing": false,
+    "bytes": 8765,
+    "width": 512,
+    "height": 512,
+    "sha256": "1e375a20da6117ad16e67c344387e08d7de5b27f69b8f7b4183a5288aabf3339"
+  },
+  {
+    "brand": "Xbox",
+    "filename": "xbox.png",
+    "source": "https://uhf.microsoft.com/images/xbox/RW4ESm.png",
+    "status": "valid",
+    "existing": true,
+    "bytes": 10281,
+    "width": 410,
+    "height": 124,
+    "sha256": "f180a19256e70de4ec56e6a48649b15a33f993108db64b1c678e8f409611d21c"
+  },
+  {
+    "brand": "Nintendo",
+    "filename": "nintendo.png",
+    "source": "https://assets.nintendo.com/image/upload/v1728593681/ncom/global/nintendo-logo-square.png",
+    "status": "valid",
+    "existing": true,
+    "bytes": 6452,
+    "width": 512,
+    "height": 512,
+    "sha256": "06b09788098c33cdb3f468549cdd98ffdb0731bf816e4fc97b0ac5a79f5f833b"
+  },
+  {
+    "brand": "Logitech",
+    "filename": "logitech.svg",
+    "source": "https://www.logitechg.com/content/dam/logitech/en/nav/brand-logos/logitech.svg",
+    "status": "valid",
+    "existing": true,
+    "bytes": 6120,
+    "viewBox": "0 0 48 14",
+    "width": "48",
+    "height": "14",
+    "sha256": "631e30bb762a27b342bbe475ced0fc642cdd03e7062c614b8cf6d1e04a694757"
+  },
+  {
+    "brand": "Razer",
+    "filename": "razer.svg",
+    "source": "https://assets2.razerzone.com/images/phoenix/razer-ths-logo.svg",
+    "status": "valid",
+    "existing": true,
+    "bytes": 8140,
+    "viewBox": "0 0 196.01 196.9",
+    "width": null,
+    "height": null,
+    "sha256": "5beec6b8f0ee5b2f481fdf26045d918ca3a5952ecedc61ad51444ecbf054fd60"
+  },
+  {
+    "brand": "Corsair",
+    "filename": "corsair.svg",
+    "source": "https://cwsmgmt.corsair.com/img/reusable/corsair-logo.svg",
+    "status": "valid",
+    "existing": true,
+    "bytes": 2566,
+    "viewBox": "0 0 221.59 52.38",
+    "width": null,
+    "height": null,
+    "sha256": "1345a7c732ac1dfe567f50b8461e484acb2b2320d3c7a65bc9aab85cf0d81424"
+  },
+  {
+    "brand": "MSI",
+    "filename": "msi.png",
+    "source": "https://storage-asset.msi.com/frontend/imgs/logo.png",
+    "status": "valid",
+    "existing": true,
+    "bytes": 3539,
+    "width": 152,
+    "height": 100,
+    "sha256": "33beaa10f40a3e30bc771ddcb8756b03a75b53dc3919a49697ad9492ef308b47"
+  },
+  {
+    "brand": "ASUS",
+    "filename": "asus.svg",
+    "source": "https://www.asus.com/media/img/2017/images/n-logo-asus.svg",
+    "status": "valid",
+    "existing": true,
+    "bytes": 1127,
+    "viewBox": "0 0 400 84",
+    "width": null,
+    "height": null,
+    "sha256": "e3844c7b98dfdc8684c4a01024e4d2d12940f5437cd62dbab9b51639dc67ee1a"
+  }
+]

@@ -1,0 +1,12 @@
+{
+  "brand": "MSI",
+  "filename": "msi-official-black.png",
+  "guidelines": "https://us.msi.com/page/msi-logos",
+  "source": "https://download.msi.com/archive/mnu_exe/corp/msi-logos.zip?v=1.0",
+  "archiveEntry": "msi-logos/MSI-logo-horiz-cmyk-blk-for-screen.png",
+  "width": 9234,
+  "height": 5180,
+  "bytes": 439027,
+  "sha256": "94418976220cb179319be4331f8573d062e6309360c06abef60c7f5c48fd0925",
+  "note": "Extracted unchanged from the official pack; preserves its original white-space and colors."
+}
