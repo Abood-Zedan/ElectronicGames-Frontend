@@ -1,0 +1,59 @@
+.brands-management { display: grid; gap: 24px; min-width: 0; color: #101f49; }
+.brands-page-heading, .brands-heading-actions { display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap; }
+.brands-page-heading h1 { margin: 10px 0; font-size: 28px; font-weight: 750; }
+.brands-page-heading p, .brands-note { color: #58606f; font-size: 12px; line-height: 1.7; }
+.brands-button { display: inline-flex; align-items: center; justify-content: center; gap: 8px; min-height: 40px; padding: 10px 16px; border: 1px solid transparent; border-radius: 8px; background: #101f49; color: #fff; font-size: 12px; font-weight: 600; cursor: pointer; transition: background-color 150ms ease, border-color 150ms ease; }
+.brands-button:hover:not(:disabled) { background: #102653; border-color: #ee4c67; }
+.brands-button.secondary { color: #101f49; background: #fff; border-color: #dde0e5; }
+.brands-button.secondary:hover:not(:disabled) { background: #f5f6f8; border-color: #ee4c67; }
+.brands-panel { min-width: 0; padding: 22px; border: 1px solid #dde0e5; border-radius: 14px; background: #fff; }
+.brands-filters { display: grid; grid-template-columns: minmax(0, 2fr) repeat(2, minmax(0, 1fr)); gap: 16px; }
+.brands-filters label, .brands-form label { display: flex; flex-direction: column; gap: 8px; min-width: 0; font-size: 12px; font-weight: 600; }
+.brands-filters input, .brands-filters select, .brands-form input:not([type=checkbox]) { width: 100%; min-width: 0; min-height: 42px; padding: 10px; border: 1px solid #bcc1c9; border-radius: 7px; color: #101f49; background: #fff; font: inherit; font-weight: 400; }
+.brands-form input[aria-invalid=true] { border-color: #ee4c67; }
+.brands-form input[type=file] { overflow: hidden; font-size: 12px; }
+.brands-note button { text-decoration: underline; font-weight: 600; }
+.brands-policy { padding: 12px; border-left: 3px solid #ee4c67; color: #101f49; background: #f5f6f8; font-size: 12px; line-height: 1.7; }
+.brands-count { margin: 20px 0; font-size: 12px; font-weight: 600; }
+.brands-table-scroll { max-width: 100%; overflow-x: auto; }
+.brands-table { width: 100%; min-width: 780px; border-collapse: collapse; text-align: left; font-size: 12px; }
+.brands-table th, .brands-table td { padding: 14px 12px; border-bottom: 1px solid #dde0e5; vertical-align: middle; }
+.brands-table thead th { color: #58606f; font-size: 11px; background: #f5f6f8; }
+.brands-table tbody th { min-width: 140px; max-width: 280px; overflow-wrap: anywhere; }
+.brands-table td:nth-child(4) { min-width: 150px; max-width: 340px; overflow-wrap: anywhere; }
+.brands-table th small { display: block; margin-top: 6px; color: #58606f; font-size: 11px; font-weight: 400; }
+.brands-status { display: inline-block; padding: 5px 8px; border: 1px solid #dde0e5; border-radius: 6px; color: #101f49; background: #f5f6f8; font-size: 11px; white-space: nowrap; }
+.brands-status.inactive { border-color: #ee4c67; }
+.brands-row-actions { display: flex; gap: 6px; }
+.brands-icon-button { display: inline-flex; align-items: center; justify-content: center; width: 36px; height: 36px; flex-shrink: 0; border: 1px solid #dde0e5; border-radius: 7px; color: #101f49; background: #fff; cursor: pointer; }
+.brands-icon-button:hover:not(:disabled) { color: #ee4c67; border-color: #ee4c67; }
+.managed-brand-logo { display: inline-flex; align-items: center; justify-content: center; object-fit: contain; flex-shrink: 0; max-width: 100%; }
+.managed-brand-logo-fallback { color: #101f49; background: #f5f6f8; border-radius: 8px; }
+.brands-empty { padding: 32px 0; text-align: center; font-size: 13px; }
+.brands-empty h2 { font-size: 20px; font-weight: 700; }
+.brands-empty p { margin: 12px 0 20px; color: #58606f; }
+.brands-feedback { padding: 14px; border: 1px solid #dde0e5; border-radius: 8px; background: #fff; font-size: 13px; }
+.brands-error { margin: 12px 0; padding: 14px; border: 1px solid #ee4c67; border-radius: 8px; color: #101f49; background: #fff; font-size: 13px; overflow-wrap: anywhere; }
+.brands-error p { margin: 0 0 10px; }
+.brands-field-error { color: #101f49; font-size: 12px; font-weight: 500; line-height: 1.6; }
+.brands-loading { display: grid; gap: 14px; padding: 16px 0; }
+.brands-loading span { height: 48px; border: 1px solid #dde0e5; border-radius: 7px; background: #f5f6f8; }
+.brands-form { min-width: 0; color: #101f49; }
+.brands-form fieldset { display: grid; gap: 18px; min-width: 0; padding: 0; margin: 0; border: 0; }
+.brands-form .brand-category-choices { gap: 10px; max-height: 220px; overflow-y: auto; padding: 12px; border: 1px solid #dde0e5; border-radius: 8px; }
+.brand-category-choices legend { padding: 0 6px; font-size: 12px; font-weight: 600; }
+.brands-form .brand-checkbox { flex-direction: row; align-items: center; gap: 10px; min-height: 36px; }
+.brand-checkbox input { flex-shrink: 0; width: 18px; height: 18px; accent-color: #101f49; }
+.brands-form-actions { display: flex; justify-content: flex-end; flex-wrap: wrap; gap: 12px; margin-top: 24px; }
+.brand-current-logo, .brand-selected-logo { display: flex; align-items: center; flex-wrap: wrap; gap: 12px; font-size: 12px; overflow-wrap: anywhere; }
+.brand-selected-logo > span { max-width: 100%; }
+.managed-brand-details { display: grid; justify-items: center; gap: 16px; color: #101f49; text-align: center; overflow-wrap: anywhere; }
+.managed-brand-details h3 { font-size: 22px; font-weight: 700; }
+.managed-brand-details h4 { font-size: 14px; font-weight: 600; }
+.managed-brand-details p, .managed-brand-details li { font-size: 12px; color: #58606f; }
+.brand-activation-confirmation { color: #101f49; font-size: 14px; }
+.brands-management button:focus-visible, .brands-filters :is(input, select):focus-visible, .brands-table-scroll:focus-visible, .brands-form :is(button, input):focus-visible, .brand-activation-confirmation button:focus-visible { outline: 2px solid #101f49; outline-offset: 3px; }
+.brands-management button:disabled, .brands-form button:disabled, .brand-activation-confirmation button:disabled { opacity: .55; cursor: not-allowed; }
+@media (max-width: 768px) { .brands-panel { padding: 16px; } .brands-filters { grid-template-columns: minmax(0, 1fr); } }
+@media (max-width: 480px) { .brands-page-heading h1 { font-size: 24px; } .brands-heading-actions { width: 100%; } }
+@media (prefers-reduced-motion: reduce) { .brands-button { transition: none; } }

@@ -2,7 +2,6 @@ import ProductCard from "./ProductCard";
 export default function ProductGrid({
   products,
   onQuickView,
-  isNew = false,
   loading = false,
   className = "",
   skeletonCount = 8,
@@ -33,7 +32,6 @@ export default function ProductGrid({
           product={product}
           key={product.id}
           onQuickView={onQuickView}
-          isNew={isNew}
         />
       ))}
     </div>

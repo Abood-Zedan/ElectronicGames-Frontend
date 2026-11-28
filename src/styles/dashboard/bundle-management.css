@@ -1,0 +1,52 @@
+.bundle-management { display: grid; gap: 24px; min-width: 0; color: #101F49; }
+.bundle-management-heading { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 16px; }
+.bundle-management-heading h1 { margin: 8px 0; font-size: clamp(25px, 3vw, 32px); }
+.bundle-management-heading p, .bundle-management-note { color: #596579; font-size: 13px; line-height: 1.7; }
+.bundle-management-panel { min-width: 0; padding: 22px; background: #FFFFFF; border: 1px solid #e1e5ec; border-radius: 16px; }
+.bundle-management-button, .bundle-management-icon { display: inline-flex; align-items: center; justify-content: center; gap: 8px; border: 1px solid #101F49; border-radius: 9px; min-height: 40px; padding: 10px 14px; background: #101F49; color: #FFFFFF; font-size: 13px; font-weight: 600; cursor: pointer; transition: background .18s, border-color .18s; }
+.bundle-management-button.secondary, .bundle-management-icon { background: #FFFFFF; border-color: #c5ccd8; color: #101F49; }
+.bundle-management-button:hover:not(:disabled), .bundle-management-icon:hover:not(:disabled) { border-color: #EE4C67; background: #102653; color: #FFFFFF; }
+.bundle-management-button:disabled, .bundle-management-icon:disabled { cursor: not-allowed; opacity: .5; }
+.bundle-management-icon { min-width: 36px; min-height: 36px; padding: 8px; }
+.bundle-management-actions, .bundle-management-pagination { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; }
+.bundle-management-pagination { margin-top: 18px; justify-content: flex-end; }
+.bundle-management-filters { display: grid; grid-template-columns: minmax(0, 2fr) repeat(3, minmax(0, 1fr)); gap: 14px; }
+.bundle-management-filters label, .bundle-management-form label { display: flex; flex-direction: column; gap: 8px; min-width: 0; font-size: 13px; font-weight: 600; }
+.bundle-management-filters input, .bundle-management-filters select, .bundle-management-form :is(input:not([type=checkbox]), select, textarea) { width: 100%; max-width: 100%; min-width: 0; padding: 10px; border: 1px solid #c5ccd8; border-radius: 8px; color: #101F49; background: #FFFFFF; font: inherit; }
+.bundle-management-form input[type=file] { overflow: hidden; }
+.bundle-management-form { display: grid; gap: 18px; min-width: 0; color: #101F49; }
+.bundle-management-form fieldset { display: grid; gap: 14px; min-width: 0; border: 0; padding: 0; margin: 0; }
+.bundle-management-form-grid, .bundle-management-fields { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; }
+.bundle-management-form .bundle-management-checkbox, .bundle-management-confirmation .bundle-management-checkbox { display: flex; flex-direction: row; align-items: flex-start; gap: 10px; line-height: 1.7; font-size: 13px; }
+.bundle-management-checkbox input { flex-shrink: 0; margin-top: 4px; accent-color: #101F49; }
+.bundle-component-row { display: grid; grid-template-columns: minmax(0, 2fr) minmax(0, 1fr) auto; align-items: end; gap: 12px; padding: 12px; border: 1px solid #e1e5ec; border-radius: 10px; }
+.bundle-management-previews, .bundle-management-gallery { display: flex; flex-wrap: wrap; align-items: center; gap: 14px; }
+.bundle-management-previews img, .managed-bundle-image { object-fit: contain; flex-shrink: 0; max-width: 100%; }
+.bundle-management-gallery > div { display: grid; gap: 10px; justify-items: center; }
+.bundle-management-table-scroll { max-width: 100%; overflow-x: auto; border: 1px solid #e1e5ec; border-radius: 10px; }
+.bundle-management-table { width: 100%; min-width: 850px; border-collapse: collapse; text-align: left; font-size: 13px; }
+.bundle-management-table th, .bundle-management-table td { padding: 14px; border-bottom: 1px solid #e1e5ec; vertical-align: middle; max-width: 260px; overflow-wrap: anywhere; }
+.bundle-management-table thead { background: #F5F6F8; }
+.bundle-management-table small { display: block; font-size: 12px; color: #596579; margin-top: 5px; font-weight: 400; }
+.bundle-management-table p { font-size: 12px; font-weight: 400; color: #596579; }
+.bundle-management-status { display: inline-block; padding: 5px 9px; border: 1px solid #e1e5ec; border-radius: 6px; background: #F5F6F8; color: #102653; font-size: 12px; font-weight: 600; }
+.bundle-management-status.inactive { border-color: #EE4C67; }
+.bundle-management-error, .bundle-management-field-error { font-size: 13px; overflow-wrap: anywhere; }
+.bundle-management-error { padding: 14px; border: 1px solid #e1e5ec; border-left: 3px solid #EE4C67; border-radius: 8px; }
+.bundle-management-field-error { color: #101F49; font-weight: 600; }
+.bundle-management-count { margin: 18px 0; font-size: 13px; font-weight: 600; }
+.bundle-management-empty { text-align: center; padding: 30px 12px; }
+.bundle-management-loading { display: grid; gap: 14px; padding: 18px 0; }
+.bundle-management-loading span { display: block; height: 42px; border-radius: 8px; background: #F5F6F8; }
+.managed-bundle-details { min-width: 0; max-width: 100%; color: #101F49; overflow-wrap: anywhere; }
+.managed-bundle-details h3 { font-size: 17px; margin: 18px 0 12px; }
+.bundle-management-fields dt { font-size: 12px; color: #596579; }
+.bundle-management-fields dd { margin: 5px 0 0; font-size: 14px; }
+.bundle-management-confirmation { color: #101F49; line-height: 1.7; font-size: 14px; }
+.bundle-management :focus-visible, .bundle-management-form :focus-visible, .managed-bundle-details :focus-visible, .bundle-management-confirmation :focus-visible { outline: 3px solid #EE4C67; outline-offset: 3px; }
+@media (max-width: 768px) { .bundle-management-panel { padding: 16px; } .bundle-management-filters { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 428px) {
+  .bundle-management-panel { padding: 12px; }
+  .bundle-management-filters, .bundle-management-form-grid, .bundle-management-fields, .bundle-component-row { grid-template-columns: minmax(0, 1fr); }
+}
+@media (prefers-reduced-motion: reduce) { .bundle-management-button, .bundle-management-icon { transition: none; } }

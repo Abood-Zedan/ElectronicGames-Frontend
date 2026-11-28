@@ -94,6 +94,7 @@ export default function Footer({ openPanel, onInfo }) {
           <div className="footer-column">
             <h3>Here to help</h3>
             <Link to="/warranty-maintenance">Warranty &amp; Maintenance</Link>
+            <Link to="/cancellation-policy">Cancellation Policy</Link>
             {[
               "Contact us",
               "Shipping & delivery",

@@ -4,24 +4,28 @@ import { useStore } from "../../context/StoreContext";
 import { discount, money } from "../../utils/catalog";
 import { productStock } from "../../utils/bundles";
 import ProductImage from "./ProductImage";
+import ProductGallery from "./ProductGallery";
 import PurchaseButton from "./PurchaseButton";
+import ProductBadges from './ProductBadges';
+import ProductStockIndicator from './ProductStockIndicator';
 export default function ProductDetails({ product, quick = false, close }) {
   const { wishlist, toggleWish } = useStore();
   const saved = wishlist.includes(product.id);
   const inStock = productStock(product) > 0;
   return (
     <div className="product-details">
-      <div className="details-image">
+      {quick ? <div className="details-image">
         <ProductImage product={product} eager />
-      </div>
+        <ProductBadges product={product} />
+      </div> : <ProductGallery product={product} />}
       <div className="details-copy">
         <span className="eyebrow">
-          {product.brand} · {product.category}
+          {[product.brand, product.category].filter(Boolean).join(" \u00b7 ")}
         </span>
         {quick ? <h3>{product.name}</h3> : <h1>{product.name}</h1>}
         <p>{product.detail}</p>
         <ul>
-          {product.specs.map((spec) => (
+          {(product.specs || []).map((spec) => (
             <li key={spec}>
               <Check size={16} />
               {spec}
@@ -37,10 +41,7 @@ export default function ProductDetails({ product, quick = false, close }) {
             </>
           )}
         </div>
-        <span className={`availability ${!inStock ? "unavailable" : ""}`}>
-          <span className="stock-dot" />
-          {inStock ? "In stock" : "Out of stock"} · Sample availability
-        </span>
+        <ProductStockIndicator product={product} details />
         <div className="details-actions">
           <PurchaseButton item={product} disabled={!inStock} />
           <button
@@ -62,9 +63,6 @@ export default function ProductDetails({ product, quick = false, close }) {
             <ArrowUpRight size={16} />
           </Link>
         )}
-        <small className="demo-note">
-          Demo catalog. Prices and availability are illustrative.
-        </small>
       </div>
     </div>
   );

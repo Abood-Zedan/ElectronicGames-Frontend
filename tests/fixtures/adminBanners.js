@@ -1,0 +1,2 @@
+// Isolated test DTOs only; never imported by application code.
+export const adminBannerDto = { id: 7, imageUrl: 'https://egfixture.blob.core.windows.net/storefront-media/banners/desktop.png', mobileImageUrl: 'https://egfixture.blob.core.windows.net/storefront-media/banners/mobile.png', title: 'Gaming weekend', subtitle: 'Saved editable subtitle', buttonText: 'Shop now', buttonLink: '/shop', contentPosition: 'Right', displayOrder: 3, isActive: true, createdAt: '2026-11-01T10:30:00Z', updatedAt: null };

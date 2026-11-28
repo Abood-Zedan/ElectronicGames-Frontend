@@ -1,0 +1,25 @@
+.product-gallery { min-width: 0; width: 100%; align-self: start; }
+.product-gallery-stage { position: relative; min-width: 0; width: 100%; overflow: hidden; touch-action: pan-y; }
+.product-gallery-media { position: relative; display: grid; place-items: center; width: 100%; height: 100%; min-width: 0; min-height: 0; }
+.product-gallery .product-gallery-media > img { display: block; width: 100%; height: 100%; min-width: 0; object-fit: contain; }
+.product-gallery-media.is-loading > img { opacity: 0; }
+.product-gallery-loading { position: absolute; inset: 0; display: grid; place-items: center; color: var(--muted); font-size: 12px; pointer-events: none; }
+.product-gallery-thumbnail .product-gallery-loading::after { content: ''; width: 18px; height: 18px; border: 2px solid var(--line); border-top-color: var(--navy); border-radius: 50%; }
+.product-gallery-arrow { position: absolute; top: 50%; transform: translateY(-50%); display: grid; place-items: center; width: 36px; height: 36px; padding: 0; border: 1px solid var(--line); border-radius: 50%; background: var(--surface); color: var(--navy); transition: color 150ms ease, border-color 150ms ease; }
+.product-gallery-arrow.is-previous { left: 10px; }
+.product-gallery-arrow.is-next { right: 10px; }
+.product-gallery-arrow:hover { color: var(--coral); border-color: var(--coral); }
+.product-gallery-thumbnails { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 8px; margin-top: 12px; min-width: 0; }
+.product-gallery-thumbnail { display: grid; place-items: center; min-width: 0; width: 100%; aspect-ratio: 1; padding: 6px; overflow: hidden; border: 2px solid var(--line); border-radius: 8px; background: var(--surface); transition: border-color 150ms ease; }
+.product-gallery-thumbnail:hover, .product-gallery-thumbnail.is-selected { border-color: var(--coral); }
+.product-gallery-thumbnail .image-fallback { min-width: 0; max-width: 100%; max-height: 100%; }
+.product-gallery-more { margin-top: 12px; }
+.product-gallery :is(button, [tabindex]):focus-visible { outline: 2px solid var(--coral); outline-offset: 3px; }
+@media (max-width: 700px) {
+  .product-gallery-thumbnails { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .product-gallery .product-gallery-stage { height: auto; min-height: 240px; aspect-ratio: 1; }
+  .product-gallery-stage .product-gallery-media > img { max-height: none; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .product-gallery-arrow, .product-gallery-thumbnail { transition: none; }
+}

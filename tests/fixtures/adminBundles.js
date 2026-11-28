@@ -1,0 +1,7 @@
+export const adminBundleDto = { id: 8, name: 'Console bundle', description: 'Saved bundle description', imageUrl: 'https://egfixture.blob.core.windows.net/storefront-media/bundles/main.png', subImages: [{ id: 31, imageUrl: 'https://egfixture.blob.core.windows.net/storefront-media/bundles/extra.png' }],
+  price: 149.99, individualTotal: 175.98, savings: 25.99, categoryId: 2, categoryName: 'Gaming', isActive: true, deactivationReason: null, showOnHome: true, displayOrder: 2,
+  createdAt: '2026-11-01T10:30:00+00:00', updatedAt: '2026-11-02T10:30:00+00:00', expiryDate: '2030-12-31T12:00:12.123+00:00', version: 7, availability: 'Available', availableQuantity: 2, canAddToCart: true,
+  items: [{ productId: 1, productName: 'Controller', imageUrl: 'https://egfixture.blob.core.windows.net/storefront-media/products/1.png', quantity: 2, isDeleted: false }, { productId: 2, productName: 'Headset', imageUrl: null, quantity: 1, isDeleted: false }] };
+export const adminBundlePage = (items, totalCount = items.length, page = 1) => ({ items, totalCount, page, pageSize: 20 });
+export const componentProductDtos = [1,2,3].map((id, i) => ({ id, name: ['Controller','Headset','Keyboard'][i], description: 'Live product', price: 80.99, discount: 10, quantity: [5,8,0][i], brandId: null, condition: 1, mainImageUrl: null, subImagesUrl: [] }));
+export const bundleCategoryDtos = [{ id: 2, name: 'Gaming', iconUrl: null }, { id: 3, name: 'Accessories', iconUrl: null }];

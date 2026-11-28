@@ -4,11 +4,11 @@ import Autoplay from "embla-carousel-autoplay";
 import Fade from "embla-carousel-fade";
 import { Link } from "react-router";
 import { ArrowUpRight, Pause, Play, Sparkles } from "lucide-react";
-import { promotions } from "../../mocks/catalog";
+
 import useCarouselMotion from "../../hooks/useCarouselMotion";
 import ProductImage from "../product/ProductImage";
 
-export default function HeroCarousel() {
+export default function HeroCarousel({ slides }) {
   const [autoplay] = useState(() =>
     Autoplay({ delay: 5500, playOnInit: false, stopOnInteraction: true }),
   );
@@ -53,52 +53,27 @@ export default function HeroCarousel() {
         }}
       >
         <div className="hero-track">
-          {promotions.map((slide, index) => (
+          {slides.map((slide, index) => (
             <div
-              className={`hero-slide ${slide.accent}`}
-              key={slide.brand}
+              className={`hero-slide ${index % 3 === 1 ? "coral" : index % 3 === 2 ? "mint" : ""}`}
+              data-content-position={slide.contentPosition.toLowerCase()}
+              key={slide.id}
               role="group"
               aria-roledescription="slide"
-              aria-label={`${index + 1} of ${promotions.length}`}
+              aria-label={`${index + 1} of ${slides.length}`}
               aria-hidden={active !== index}
               inert={active !== index}
             >
               <div className="hero-copy" inert={active !== index}>
-                <span className="eyebrow">
-                  <span className="small-dot" />
-                  {slide.eyebrow}
-                </span>
-                <h2>
-                  {slide.title.map((line, i) => (
-                    <span className={i === 2 ? "coral-text" : ""} key={line}>
-                      {line}
-                    </span>
-                  ))}
-                </h2>
-                <p>{slide.description}</p>
-                <Link
-                  className="button button-navy"
-                  to={`/shop?brand=${encodeURIComponent(slide.brand)}`}
-                >
-                  {slide.cta}
-                  <ArrowUpRight size={18} />
-                </Link>
-                <span className="hero-footnote">
-                  <Sparkles size={14} /> Good gear. Great possibilities.
-                </span>
+                {slide.title && <h2><span>{slide.title}</span></h2>}
+                {slide.subtitle && <p>{slide.subtitle}</p>}
+                {slide.buttonText && slide.buttonLink && (slide.buttonLink.startsWith('/') && !slide.buttonLink.startsWith('//') ? <Link className="button button-navy" to={slide.buttonLink}>{slide.buttonText}<ArrowUpRight size={18} /></Link> : /^https:\/\//i.test(slide.buttonLink) ? <a className="button button-navy" href={slide.buttonLink}>{slide.buttonText}<ArrowUpRight size={18} /></a> : null)}
+                <span className="hero-footnote"><Sparkles size={14} /> Good gear. Great possibilities.</span>
               </div>
               <div className="hero-art">
-                <span className="hero-art-word" aria-hidden="true">
-                  {index === 0 ? "PLAY" : index === 1 ? "PRO" : "GO"}
-                </span>
+                <span className="hero-art-word" aria-hidden="true">{["PLAY", "PRO", "GO"][index % 3]}</span>
                 <div className="hero-orbit" />
-                <ProductImage product={slide} eager={index === 0} />
-                <div className="hero-product-label">
-                  <span className="small-dot" />
-                  <span>{slide.note}</span>
-                  <ArrowUpRight size={16} />
-                </div>
-                <span className="hero-art-caption">{slide.label}</span>
+                <picture>{slide.mobileImage && <source media="(max-width: 600px)" srcSet={slide.mobileImage} />}<ProductImage product={slide} eager={index === 0} /></picture>
               </div>
             </div>
           ))}
@@ -107,14 +82,14 @@ export default function HeroCarousel() {
       <div className="hero-controls">
         <span className="hero-slide-number">
           0{active + 1}
-          <span> / 0{promotions.length}</span>
+          <span> / 0{slides.length}</span>
         </span>
         <div className="hero-dots">
-          {promotions.map((slide, index) => (
+          {slides.map((slide, index) => (
             <button
-              key={slide.brand}
+              key={slide.id}
               className={active === index ? "active" : ""}
-              aria-label={`Go to banner ${index + 1}: ${slide.cta}`}
+              aria-label={`Go to banner ${index + 1}: ${slide.title || index + 1}`}
               aria-current={active === index ? "true" : undefined}
               onClick={() => {
                 api?.scrollTo(index, reduced);

@@ -1,0 +1,37 @@
+.header-account { position: relative; flex: 0 0 auto; min-width: 0; z-index: 6; }
+.header-action.header-account-trigger { display: flex; flex-direction: row; justify-content: flex-start; align-items: center; gap: 7px; min-height: 42px; max-width: 156px; text-align: start; border-radius: 6px; }
+.header-account-copy { display: flex; flex-direction: column; gap: 3px; min-width: 0; }
+.header-account-name { display: block; max-width: 96px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-size: 11px; font-weight: 600; color: var(--navy); }
+.header-account-status { display: flex; align-items: center; gap: 4px; white-space: nowrap; font-size: 9px; font-weight: 400; color: #28774b; }
+.header-action .header-account-user { width: 25px; height: 25px; flex-shrink: 0; }
+.header-account-status svg { width: 12px; height: 12px; color: inherit; stroke-width: 2; }
+.header-account-status svg circle { fill: currentColor; stroke: currentColor; }
+.header-account-status svg path { stroke: #ffffff; }
+.header-action .header-account-chevron { width: 12px; height: 12px; transition: transform 150ms ease; }
+.header-account-trigger[aria-expanded="true"] .header-account-chevron { transform: rotate(180deg); }
+.header-account-menu { position: absolute; inset-inline-end: 0; top: calc(100% + 10px); width: 196px; max-width: calc(100vw - 32px); padding: 6px; border: 1px solid var(--line); border-radius: 10px; background: var(--surface); color: var(--navy); box-shadow: 0 10px 28px rgb(16 31 73 / 10%); opacity: 0; visibility: hidden; pointer-events: none; transform: translateY(-4px); transition: opacity 150ms ease, transform 150ms ease, visibility 0s linear 150ms; }
+.header-account-menu.is-open { opacity: 1; visibility: visible; pointer-events: auto; transform: translateY(0); transition-delay: 0s; }
+.header-account-menu [role="menuitem"] { display: flex; align-items: center; gap: 10px; width: 100%; min-height: 42px; padding: 10px; border-radius: 6px; text-align: start; font-size: 13px; transition: background-color 150ms ease, color 150ms ease; }
+.header-account-menu [role="menuitem"] svg { width: 17px; height: 17px; }
+.header-account-menu [role="menuitem"]:hover { color: var(--coral); background: var(--surface-muted); }
+.header-account-menu [role="menuitem"]:focus-visible, .header-account-trigger:focus-visible, .header-account-guest:focus-visible { outline: 2px solid var(--navy); outline-offset: 2px; }
+@media (max-width: 1100px) {
+  .header-action.header-account-trigger { gap: 5px; max-width: 126px; }
+  .header-account-name { max-width: 72px; font-size: 10.5px; }
+}
+@media (max-width: 850px) and (min-width: 701px) {
+  .header-action.header-account-trigger { gap: 4px; }
+  .header-account-name { max-width: 52px; }
+  .header-account-status { font-size: 9px; gap: 3px; }
+}
+@media (max-width: 700px) {
+  .header-action.header-account-guest { display: flex; }
+  .header-action.header-account-trigger { display: flex; gap: 4px; max-width: 112px; }
+  .header-account-name { max-width: 60px; }
+  .header-account-status { font-size: 9px; gap: 3px; }
+  .header-account-status svg { width: 11px; height: 11px; }
+  .header-account-menu { width: 188px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .header-account-menu, .header-account-menu [role="menuitem"], .header-action .header-account-chevron { transition: none; transform: none; }
+}

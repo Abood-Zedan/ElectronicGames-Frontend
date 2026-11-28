@@ -8,25 +8,34 @@ import {
   UserRound,
 } from "lucide-react";
 import { Link } from "react-router";
-import { products } from "../../mocks/catalog";
-import { bundles } from "../../mocks/bundles";
+import { usePublicCatalog } from "../../context/PublicCatalogContext";
 import { useStore } from "../../context/StoreContext";
 import { money } from "../../utils/catalog";
 import { getCartLines } from "../../utils/bundles";
+import { getWishlistItems } from "../../utils/store";
 import Modal from "../ui/Modal";
 import ProductImage from "../product/ProductImage";
 import BundleImage from "../product/BundleImage";
 import PurchaseButton from "../product/PurchaseButton";
+import { useAuth } from '../../context/AuthContext.js';
+import { canCustomerCheckout } from '../../utils/auth.js';
 export default function ShoppingPanel({ panel, setPanel }) {
+  const { user } = useAuth();
+  const checkoutCustomer = canCustomerCheckout(user);
+  const { lookup: { products, bundles } } = usePublicCatalog();
   const { cart, wishlist, dispatch, getMaximumQuantity, orderItems } =
     useStore();
+  const store = useStore();
   const isCart = panel === "cart";
+  const loading = panel === 'account' ? store.shoppingLoading
+    : isCart ? store.cartLoading ?? store.shoppingLoading : store.wishlistLoading ?? store.shoppingLoading;
+  const error = panel === 'account' ? store.shoppingError
+    : isCart ? store.cartError ?? store.shoppingError : store.wishlistError ?? store.shoppingError;
+  const mergeIssues = isCart ? store.cartMergeIssues || [] : store.wishlistMergeIssues || [];
   const items = isCart
-    ? getCartLines(cart, products, bundles)
-    : products
-        .filter((p) => wishlist.includes(p.id))
-        .map((p) => ({ ...p, type: "product", key: p.id }));
-  const subtotal = orderItems.reduce(
+    ? store.cartLines || getCartLines(cart, products, bundles)
+    : store.wishlistItems || getWishlistItems(wishlist, products, bundles);
+  const subtotal = store.cartTotal ?? orderItems.reduce(
     (sum, item) => sum + item.unitPrice * item.quantity,
     0,
   );
@@ -52,24 +61,32 @@ export default function ShoppingPanel({ panel, setPanel }) {
           : "Your next great gaming session starts here."
       }
     >
+      {loading && <p role="status">Loading your account items…</p>}
+      {error && <p role="alert">{error} <Link to="/account" onClick={() => setPanel(null)}>Review account</Link></p>}
+      {mergeIssues.length > 0 && <div className="demo-note" role="status">
+        <strong>Saved {isCart ? 'cart' : 'wishlist'} items need attention</strong>
+        <ul>{mergeIssues.map((issue, index) => <li key={index}>{issue}</li>)}</ul>
+        <p>Unconfirmed or unaccepted guest items may be missing from this account. Saved data is retained; no uncertain merge will be resent automatically.</p>
+        <Link to="/account" onClick={() => setPanel(null)}>Review account before checkout</Link>
+      </div>}
+      {panel !== "account" && (isCart ? Object.keys(cart).length : wishlist.length) > items.length && <p className="demo-note">Some saved items are still loading or unavailable. Your saved items have been kept.</p>}
       {panel === "account" ? (
         <div className="panel-empty">
           <UserRound size={42} />
-          <h3>Your player profile is coming.</h3>
+          <h3>Your ElectronicGames account</h3>
           <p>
-            Account access and checkout will be available when the store is
-            connected. You can keep exploring and save your favorite gear.
+            Sign in to access your account cart and wishlist. Guest selections remain saved until their merge is confirmed.
           </p>
           <Link
-            to="/shop"
+            to="/account"
             className="button button-navy"
             onClick={() => setPanel(null)}
           >
-            Explore the store
+            Continue to account
             <ArrowRight size={16} />
           </Link>
         </div>
-      ) : !items.length ? (
+      ) : !items.length && (loading || error) ? null : !items.length ? (
         <div className="panel-empty">
           {isCart ? <ShoppingBag size={44} /> : <Heart size={44} />}
           <h3>
@@ -80,7 +97,7 @@ export default function ShoppingPanel({ panel, setPanel }) {
           <p>
             {isCart
               ? "Find something you love and add it to your cart."
-              : "Tap a heart on any product to save it here."}
+              : "Tap a heart on any product or bundle to save it here."}
           </p>
           <Link
             to="/shop"
@@ -117,7 +134,7 @@ export default function ShoppingPanel({ panel, setPanel }) {
                       ? "ElectronicGames bundle"
                       : isCart
                         ? item.brand
-                        : `${item.brand} · ${item.category}`}
+                        : [item.brand, item.category].filter(Boolean).join(" \u00b7 ")}
                   </span>
                   <Link to={linkFor(item)} onClick={() => setPanel(null)}>
                     <h3>{item.name}</h3>
@@ -138,6 +155,8 @@ export default function ShoppingPanel({ panel, setPanel }) {
                     </div>
                   )}
                   {isCart && <strong>{money(item.price)}</strong>}
+                  {isCart && item.requiresAcknowledgement && <p className="demo-note">This bundle has changed and needs review before checkout.</p>}
+                  {isCart && item.stockConflict && <p className="demo-note">The bundle quantity conflicts with current stock.</p>}
                   {isCart ? (
                     <div className="quantity">
                       <button
@@ -185,7 +204,7 @@ export default function ShoppingPanel({ panel, setPanel }) {
                     dispatch(
                       isCart
                         ? { type: "quantity", id: item.key, quantity: 0 }
-                        : { type: "wish", id: item.id },
+                        : { type: "wish", id: item.key },
                     )
                   }
                 >
@@ -201,16 +220,16 @@ export default function ShoppingPanel({ panel, setPanel }) {
                 <strong>{money(subtotal)}</strong>
               </div>
               <p>
-                Sample prices. Shipping and final totals are not calculated in
-                this preview.
+                Shipping and final order totals will be calculated at checkout.
               </p>
-              <button
+              <Link
+                to={checkoutCustomer ? '/checkout' : '/account'}
                 className="button button-navy"
-                onClick={() => setPanel("account")}
+                onClick={() => setPanel(null)}
               >
-                Continue to account
+                {checkoutCustomer ? 'Checkout' : 'Continue to account'}
                 <ArrowRight size={17} />
-              </button>
+              </Link>
               <Link to="/shop" onClick={() => setPanel(null)}>
                 Continue shopping
               </Link>

@@ -1,4 +1,4 @@
-import { useEffect, useState } from "react";
+import { useEffect, useMemo, useState } from "react";
 import { BrowserRouter, Link, Route, Routes, useLocation } from "react-router";
 import StoreProvider from "./context/StoreProvider";
 import Header from "./components/layout/Header";
@@ -14,55 +14,47 @@ import BrandsPage from "./pages/BrandsPage";
 import BundlesPage from "./pages/BundlesPage";
 import AboutUsPage from "./pages/AboutUsPage";
 import WarrantyMaintenancePage from "./pages/WarrantyMaintenancePage";
-import { bundleService } from "./services/bundleService";
-import { catalogService } from "./services/catalogService";
+import CancellationPolicyPage from "./pages/CancellationPolicyPage";
+import PublicCatalogProvider from "./context/PublicCatalogProvider";
+import { usePublicCatalog } from "./context/PublicCatalogContext";
+import AuthProvider from "./context/AuthProvider";
+import AuthPage from "./pages/AuthPage";
+import AccountPage from "./pages/AccountPage";
+import CheckoutPage from './pages/CheckoutPage';
+import MyOrdersPage from './pages/MyOrdersPage';
+import CustomerOrderDetailsPage from './pages/CustomerOrderDetailsPage';
+import { createCustomerOrderService } from './services/customerOrderService.js';
+import { createCheckoutService } from './services/checkoutService.js';
+import PasswordRecoveryPage from "./pages/PasswordRecoveryPage";
+import ProtectedRoute from "./components/auth/ProtectedRoute";
+import DashboardLayout from "./components/dashboard/DashboardLayout";
+import { createDashboardOverviewService } from "./services/dashboardOverviewService";
+import { createAdminProductService } from "./services/adminProductService";
+import { createAdminCategoryService } from "./services/adminCategoryService";
+import { createAdminBrandService } from "./services/adminBrandService";
+import { createAdminOrderService } from "./services/adminOrderService";
+import { createCustomerManagementService } from "./services/customerManagementService";
+import { createAdminBundleService } from "./services/adminBundleService";
+import { createAdminBannerService } from "./services/adminBannerService";
+import { createAdminTrendingOfferService } from "./services/adminTrendingOfferService";
+
 const infoContent = {
   "Shipping & delivery":
     "Delivery coverage, costs, and estimated delivery dates will be shown once the store shipping policy is confirmed.",
   "Returns & refunds":
     "The confirmed return window, eligibility requirements, and refund process will be available before purchasing is enabled.",
   "Frequently asked questions":
-    "You can browse products, compare prices, save favorites, and build a cart in this preview. Your cart and wishlist are saved in this browser. Purchases and account sign-in are not enabled yet.",
+    "You can browse products, compare prices, save favorites, and build a cart as a guest. Sign in as a Customer to review your account cart and check out using Cash on Delivery.",
   Privacy:
-    "This local preview saves only your cart and wishlist in your browser. Newsletter submissions are not stored or sent. Product images are served locally; brand marks load from an external provider. A complete privacy policy will be added before launch.",
+    "Guest cart and wishlist data are saved in your browser. Sign-in tokens are kept for this browser tab. Account cart and wishlist data are provided by the store backend. Newsletter submissions are not stored or sent. A complete privacy policy will be added before launch.",
   Terms:
-    "This is a demonstration storefront. Catalog prices, discounts, and stock are sample data. No orders or payments are processed.",
+    "Catalog prices and availability are provided by the store backend. Customer checkout supports Cash on Delivery; no online payment is collected.",
 };
-function Storefront() {
+function Storefront({ checkoutService, customerOrderService }) {
   const location = useLocation();
-  const isInformationPage = ["/about-us", "/warranty-maintenance"].includes(
-    location.pathname,
-  );
   const [panel, setPanel] = useState(null);
   const [quickView, setQuickView] = useState(null);
   const [info, setInfo] = useState(null);
-  const [catalog, setCatalog] = useState({
-    products: [],
-    bundles: [],
-    loading: true,
-    error: false,
-  });
-  const [attempt, setAttempt] = useState(0);
-  useEffect(() => {
-    const controller = new AbortController();
-    Promise.all([
-      catalogService.getProducts({ signal: controller.signal }),
-      bundleService.getBundles({ signal: controller.signal }),
-    ])
-      .then(([products, bundles]) =>
-        setCatalog({ products, bundles, loading: false, error: false }),
-      )
-      .catch((error) => {
-        if (error.name !== "AbortError")
-          setCatalog({
-            products: [],
-            bundles: [],
-            loading: false,
-            error: true,
-          });
-      });
-    return () => controller.abort();
-  }, [attempt]);
   useEffect(() => {
     const smoothHome =
       location.pathname === "/" && location.state?.scrollToHomeTop;
@@ -75,29 +67,20 @@ function Storefront() {
       behavior: smoothHome && !reduced ? "smooth" : "instant",
     });
   }, [location.pathname, location.search, location.state]);
-  const common = {
-    products: catalog.products,
-    bundles: catalog.bundles,
-    loading: catalog.loading,
-    onQuickView: setQuickView,
-  };
+  const catalog = usePublicCatalog();
+  const common = { products: catalog.products.data || [], loading: catalog.products.loading, onQuickView: setQuickView };
   return (
     <>
       <Header openPanel={setPanel} />
       <main id="main" tabIndex={-1}>
-        {catalog.error && !isInformationPage ? (
-          <div className="empty-results">
-            <h1>Unable to load the store.</h1>
-            <p>Please try again.</p>
-            <button
-              className="button button-navy"
-              onClick={() => setAttempt(attempt + 1)}
-            >
-              Try again
-            </button>
-          </div>
-        ) : (
           <Routes>
+            <Route path="/login" element={<AuthPage key="login" />} />
+            <Route path="/register" element={<AuthPage key="register" register />} />
+            <Route path="/forgot-password" element={<PasswordRecoveryPage />} />
+            <Route path="/account" element={<ProtectedRoute><AccountPage /></ProtectedRoute>} />
+            <Route path="/account/orders" element={<ProtectedRoute roles={['Customer']} excludeRoles={['Admin', 'SuperAdmin']}><MyOrdersPage service={customerOrderService} /></ProtectedRoute>} />
+            <Route path="/account/orders/:id" element={<ProtectedRoute roles={['Customer']} excludeRoles={['Admin', 'SuperAdmin']}><CustomerOrderDetailsPage service={customerOrderService} /></ProtectedRoute>} />
+            <Route path="/checkout" element={<ProtectedRoute roles={['Customer']} excludeRoles={['Admin', 'SuperAdmin']}><CheckoutPage key={location.key} service={checkoutService} /></ProtectedRoute>} />
             <Route path="/" element={<HomePage {...common} />} />
             <Route path="/shop" element={<CatalogPage {...common} />} />
             <Route path="/product/:id" element={<ProductPage {...common} />} />
@@ -106,6 +89,10 @@ function Storefront() {
             <Route
               path="/warranty-maintenance"
               element={<WarrantyMaintenancePage />}
+            />
+            <Route
+              path="/cancellation-policy"
+              element={<CancellationPolicyPage />}
             />
             <Route path="/bundles" element={<BundlesPage {...common} />} />
             <Route path="/bundles/:id" element={<BundlesPage {...common} />} />
@@ -121,7 +108,6 @@ function Storefront() {
               }
             />
           </Routes>
-        )}
       </main>
       <Footer openPanel={setPanel} onInfo={setInfo} />
       <ShoppingPanel panel={panel} setPanel={setPanel} />
@@ -164,12 +150,29 @@ function Storefront() {
     </>
   );
 }
-export default function App() {
+export default function App({ services, authService, shoppingService, client }) {
+  const checkoutService = useMemo(() => createCheckoutService(client), [client]);
+  const customerOrderService = useMemo(() => createCustomerOrderService(client), [client]);
+  const overviewService = useMemo(() => createDashboardOverviewService(client), [client]);
+  const adminProductService = useMemo(() => createAdminProductService(client), [client]);
+  const adminCategoryService = useMemo(() => createAdminCategoryService(client), [client]);
+  const adminBrandService = useMemo(() => createAdminBrandService(client), [client]);
+  const adminOrderService = useMemo(() => createAdminOrderService(client), [client]);
+  const customerManagementService = useMemo(() => createCustomerManagementService(client), [client]);
+  const adminBundleService = useMemo(() => createAdminBundleService(client), [client]);
+  const adminBannerService = useMemo(() => createAdminBannerService(client), [client]);
+  const adminTrendingOfferService = useMemo(() => createAdminTrendingOfferService(client), [client]);
   return (
     <BrowserRouter>
-      <StoreProvider>
-        <Storefront />
-      </StoreProvider>
+      <AuthProvider service={authService} client={client}>
+        <Routes>
+          <Route path="/superadmin/*" element={<ProtectedRoute roles={['SuperAdmin']}><DashboardLayout role="SuperAdmin" overviewService={overviewService} productService={adminProductService} categoryService={adminCategoryService} brandService={adminBrandService} orderService={adminOrderService} customerService={customerManagementService} bundleService={adminBundleService} bannerService={adminBannerService} trendingOfferService={adminTrendingOfferService} /></ProtectedRoute>} />
+          <Route path="/admin/*" element={<ProtectedRoute roles={['Admin']}><DashboardLayout role="Admin" overviewService={overviewService} productService={adminProductService} categoryService={adminCategoryService} brandService={adminBrandService} orderService={adminOrderService} customerService={customerManagementService} bundleService={adminBundleService} bannerService={adminBannerService} trendingOfferService={adminTrendingOfferService} /></ProtectedRoute>} />
+          <Route path="*" element={<PublicCatalogProvider services={services}><StoreProvider shoppingService={shoppingService}>
+            <Storefront checkoutService={checkoutService} customerOrderService={customerOrderService} />
+          </StoreProvider></PublicCatalogProvider>} />
+        </Routes>
+      </AuthProvider>
     </BrowserRouter>
   );
 }

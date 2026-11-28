@@ -1,9 +1,7 @@
 import { useCallback, useEffect, useReducer, useRef, useState } from "react";
-import { products } from "../mocks/catalog";
-import { bundles } from "../mocks/bundles";
+import { usePublicCatalog } from "./PublicCatalogContext";
 import {
   initialStore,
-  sanitizeStore,
   createStoreReducer,
 } from "../utils/store";
 import {
@@ -12,20 +10,24 @@ import {
   createOrderItems,
 } from "../utils/bundles";
 import { StoreContext } from "./StoreContext";
+import { useAuth } from "./AuthContext";
+import CustomerStoreProvider from "./CustomerStoreProvider";
 const key = "electronicgames.store.v1";
-const reducer = createStoreReducer(products, bundles);
+
 function readStore() {
   try {
-    return sanitizeStore(
-      JSON.parse(localStorage.getItem(key)),
-      products,
-      bundles,
-    );
+    const value = JSON.parse(localStorage.getItem(key));
+    // An asynchronous catalog must never prune persisted snapshots while loading or offline.
+    return { cart: Object.fromEntries(Object.entries(value?.cart || {}).filter(([, count]) => Number.isInteger(count) && count > 0)),
+      wishlist: [...new Set(Array.isArray(value?.wishlist) ? value.wishlist.filter(id => typeof id === 'string' || Number.isSafeInteger(id)) : [])],
+      ...(value?.bundleVersions ? { bundleVersions: value.bundleVersions } : {}) };
   } catch {
     return initialStore;
   }
 }
-export default function StoreProvider({ children }) {
+function GuestStoreProvider({ children }) {
+  const { lookup: { products, bundles } } = usePublicCatalog();
+  const reducer = createStoreReducer(products, bundles);
   const [state, dispatch] = useReducer(reducer, undefined, readStore);
   const [notice, setNotice] = useState("");
   const timer = useRef();
@@ -59,13 +61,14 @@ export default function StoreProvider({ children }) {
       notify("No more available stock for this selection.");
       return;
     }
-    dispatch({ type: "add", id: itemKey(item) });
+    dispatch({ type: "add", id: itemKey(item), version: item.type === "bundle" ? item.version : undefined });
     notify(item.name + " added to your cart");
   }
-  function toggleWish(product) {
-    dispatch({ type: "wish", id: product.id });
+  function toggleWish(item) {
+    const id = itemKey(item);
+    dispatch({ type: "wish", id });
     notify(
-      state.wishlist.includes(product.id)
+      state.wishlist.includes(id)
         ? "Removed from wishlist"
         : "Saved to your wishlist",
     );
@@ -94,4 +97,10 @@ export default function StoreProvider({ children }) {
       </div>
     </StoreContext.Provider>
   );
+}
+
+export default function StoreProvider({ children, shoppingService }) {
+  const auth = useAuth();
+  if (auth?.user?.roles.includes('Customer')) return <CustomerStoreProvider key={auth.session.token} service={shoppingService}>{children}</CustomerStoreProvider>;
+  return <GuestStoreProvider key={auth?.user?.id || 'guest'}>{children}</GuestStoreProvider>;
 }

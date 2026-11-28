@@ -1,8 +1,35 @@
-import { getMaximumCartQuantity } from "./bundles.js";
+import {
+  bundleCartKey,
+  getMaximumCartQuantity,
+  resolveBundle,
+} from "./bundles.js";
 export const initialStore = { cart: {}, wishlist: [] };
 
+function wishlistKeys(products, bundles) {
+  return new Set([
+    ...products.map((product) => product.id),
+    ...bundles.map((bundle) => bundleCartKey(bundle.id)),
+  ]);
+}
+
+export function getWishlistItems(wishlist, products, bundles = []) {
+  const items = new Map([
+    ...products.map((product) => [
+      product.id,
+      { ...product, type: "product", key: product.id },
+    ]),
+    ...bundles.map((bundle) => {
+      const key = bundleCartKey(bundle.id);
+      return [key, { ...resolveBundle(bundle, products), key }];
+    }),
+  ]);
+  return [...new Set(wishlist)].flatMap((key) =>
+    items.has(key) ? [items.get(key)] : [],
+  );
+}
+
 export function sanitizeStore(value, products, bundles = []) {
-  const ids = new Set(products.map((product) => product.id));
+  const ids = wishlistKeys(products, bundles);
   const cart = {};
   for (const [key, quantity] of Object.entries(value?.cart || {})) {
     if (!Number.isInteger(quantity) || quantity <= 0) continue;
@@ -18,10 +45,11 @@ export function sanitizeStore(value, products, bundles = []) {
 }
 
 export function createStoreReducer(products, bundles = []) {
+  const ids = wishlistKeys(products, bundles);
   return function storeReducer(state, action) {
     const { id } = action;
     if (action.type === "wish") {
-      if (!products.some((product) => product.id === id)) return state;
+      if (!ids.has(id)) return state;
       return {
         ...state,
         wishlist: state.wishlist.includes(id)
@@ -39,7 +67,9 @@ export function createStoreReducer(products, bundles = []) {
       const quantity = Math.min(requested, maximum);
       if (quantity <= 0) delete cart[id];
       else cart[id] = quantity;
-      return { ...state, cart };
+      const version = action.version;
+      return { ...state, cart, ...(String(id).startsWith('bundle:') && Number.isSafeInteger(version) && version > 0
+        ? { bundleVersions: { ...state.bundleVersions, [id]: version } } : {}) };
     }
     return state;
   };

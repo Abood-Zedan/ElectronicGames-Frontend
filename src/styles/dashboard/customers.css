@@ -1,0 +1,46 @@
+.customers-management { display: grid; gap: 24px; min-width: 0; color: #101F49; }
+.customers-page-heading, .customers-section-heading { display: flex; align-items: center; justify-content: space-between; gap: 16px; flex-wrap: wrap; }
+.customers-page-heading h1 { font-size: clamp(25px, 3vw, 32px); margin: 8px 0; }
+.customers-page-heading p, .customers-note { color: #596579; font-size: 13px; line-height: 1.7; }
+.customers-page-heading p { max-width: 680px; }
+.customers-panel { min-width: 0; padding: 22px; border: 1px solid #e1e5ec; border-radius: 16px; background: #FFFFFF; }
+.customers-button { display: inline-flex; align-items: center; justify-content: center; gap: 8px; padding: 10px 14px; min-height: 40px; border: 1px solid #101F49; border-radius: 9px; background: #101F49; color: #FFFFFF; font-size: 13px; font-weight: 600; cursor: pointer; transition: background .18s, border-color .18s; }
+.customers-button.secondary { background: #FFFFFF; color: #101F49; border-color: #c5ccd8; }
+.customers-button:hover:not(:disabled) { background: #102653; border-color: #EE4C67; color: #FFFFFF; }
+.customers-button:disabled { cursor: not-allowed; opacity: .5; }
+.customers-management :focus-visible, .customers-details :focus-visible { outline: 3px solid #EE4C67; outline-offset: 3px; }
+.customers-actions, .customers-pagination { display: flex; flex-wrap: wrap; gap: 12px; align-items: center; }
+.customers-filters { display: flex; align-items: end; gap: 14px; flex-wrap: wrap; }
+.customers-filters label { display: flex; flex-direction: column; gap: 8px; min-width: 0; flex: 1 1 160px; font-size: 13px; font-weight: 600; }
+.customers-filters input, .customers-filters select { min-width: 0; width: 100%; max-width: 100%; padding: 10px; border: 1px solid #c5ccd8; border-radius: 8px; background: #FFFFFF; color: #101F49; }
+.customers-table-scroll { max-width: 100%; overflow-x: auto; border: 1px solid #e1e5ec; border-radius: 10px; }
+.customers-table { width: 100%; min-width: 760px; border-collapse: collapse; text-align: left; font-size: 13px; }
+.customers-table th, .customers-table td { padding: 14px; border-bottom: 1px solid #e1e5ec; max-width: 240px; overflow-wrap: anywhere; vertical-align: middle; }
+.customers-table thead { background: #F5F6F8; }
+.customers-status { display: inline-block; padding: 5px 9px; border: 1px solid #e1e5ec; border-radius: 6px; background: #F5F6F8; color: #102653; font-size: 12px; font-weight: 600; }
+.customers-status.inactive { border-color: #EE4C67; }
+.customers-count, .customers-history-count { margin: 18px 0; font-size: 13px; font-weight: 600; }
+.customers-pagination { justify-content: flex-end; margin-top: 18px; font-size: 13px; }
+.customers-error { border: 1px solid #e1e5ec; border-left: 3px solid #EE4C67; padding: 14px; border-radius: 8px; font-size: 13px; overflow-wrap: anywhere; }
+.customers-error button + button { margin-left: 8px; }
+.customers-empty { padding: 30px 12px; text-align: center; }
+.customers-loading { display: grid; gap: 14px; padding: 18px 0; }
+.customers-loading span { display: block; height: 42px; border-radius: 8px; background: #F5F6F8; }
+.customers-details { min-width: 0; max-width: 100%; color: #101F49; overflow-wrap: anywhere; }
+.customers-details section + section { margin-top: 22px; padding-top: 18px; border-top: 1px solid #e1e5ec; }
+.customers-details h3 { font-size: 17px; margin-bottom: 12px; }
+.customers-fields { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; }
+.customers-fields dt { font-size: 12px; color: #596579; }
+.customers-fields dd { margin: 5px 0 0; font-size: 14px; }
+.customers-confirmation { border: 1px solid #c5ccd8; padding: 16px; border-radius: 10px; margin-top: 18px; line-height: 1.7; font-size: 14px; }
+.customer-saved-order { border: 1px solid #e1e5ec; border-radius: 10px; padding: 14px; margin-top: 20px; }
+.customers-saved-bundle { border-top: 1px solid #e1e5ec; padding-top: 12px; margin-top: 12px; }
+.customers-order-total { font-size: 17px; font-weight: 600; }
+@media (max-width: 768px) { .customers-panel { padding: 16px; } }
+@media (max-width: 428px) {
+  .customers-panel { padding: 12px; }
+  .customers-fields { grid-template-columns: minmax(0, 1fr); }
+  .customers-filters label { flex-basis: 100%; }
+  .customers-confirmation { padding: 12px; }
+}
+@media (prefers-reduced-motion: reduce) { .customers-button { transition: none; } }

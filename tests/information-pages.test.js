@@ -3,6 +3,7 @@ import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
 import { createRequire } from "node:module";
 import { about, warranty } from "../src/content/companyInformation.js";
+import { cancellationPolicy } from "../src/content/cancellationPolicy.js";
 const require = createRequire(import.meta.url);
 const postcss = require("postcss");
 const tree = postcss.parse(
@@ -74,4 +75,26 @@ test("company facts and warranty structure preserve the supplied scope", () => {
     warranty.sections[1].text,
     "تختلف مدة الضمان حسب نوع المنتج والشركة المصنعة أو المورد، ويتم توضيح مدة الضمان وشروطه للعميل قبل إتمام عملية الشراء.",
   );
+});
+
+test("cancellation policy preserves the supplied Arabic title, introduction and three sections exactly", () => {
+  assert.deepEqual(cancellationPolicy, {
+    heading: "سياسة إلغاء الطلب – Electronic Games",
+    introduction:
+      "نحرص في Electronic Games على توفير تجربة شراء مرنة وسهلة، ونمنح عملاءنا إمكانية طلب إلغاء مشترياتهم وفق الإجراءات التالية:",
+    sections: [
+      {
+        title: "أولاً: قبل تأكيد الطلب",
+        text: "يمكن للعميل تعديل طلبه أو إلغاؤه قبل تأكيد عملية الشراء.",
+      },
+      {
+        title: "ثانياً: بعد تأكيد الطلب",
+        text: "بعد تأكيد الطلب لا يمكن الغاء الطلب ولا بأي شكل من الاشكال ولا لأي سبب كان.",
+      },
+      {
+        title: "ثالثاً: الطلبات الرقمية",
+        text: "بالنسبة للألعاب والأكواد والاشتراكات الرقمية، لا يمكن إلغاء الطلب بعد إرسال كود التفعيل أو استخدامه نهائياً.",
+      },
+    ],
+  });
 });

@@ -1,29 +1,16 @@
-import { useParams, Link } from "react-router";
-import { ArrowLeft } from "lucide-react";
-import ProductDetails from "../components/product/ProductDetails";
-export default function ProductPage({ products, loading }) {
+import { useCallback, useEffect } from 'react';
+import { useParams, Link } from 'react-router';
+import { ArrowLeft } from 'lucide-react';
+import ProductDetails from '../components/product/ProductDetails';
+import ApiState from '../components/ui/ApiState';
+import useApiResource from '../hooks/useApiResource';
+import { usePublicCatalog } from '../context/PublicCatalogContext';
+export default function ProductPage() {
   const { id } = useParams();
-  const product = products.find((p) => p.id === id);
-  return (
-    <div className="container product-page">
-      <Link className="back-link" to="/shop">
-        <ArrowLeft size={16} />
-        Back to the store
-      </Link>
-      {loading ? (
-        <div className="empty-results" role="status">
-          Loading your next favorite…
-        </div>
-      ) : product ? (
-        <ProductDetails product={product} />
-      ) : (
-        <div className="empty-results">
-          <h1>We couldn’t find that product.</h1>
-          <Link className="button button-navy" to="/shop">
-            Explore the store
-          </Link>
-        </div>
-      )}
-    </div>
-  );
+  const { services, brands, rememberProducts } = usePublicCatalog();
+  const load = useCallback(signal => services.productService.getProduct(id, { signal }), [services, id]);
+  const resource = useApiResource(load);
+  useEffect(() => { if (resource.data) rememberProducts([resource.data]); }, [resource.data, rememberProducts]);
+  const product = resource.data && { ...resource.data, brand: (brands.data || []).find(b => b.id === resource.data.brandId)?.name ?? null };
+  return <div className="container product-page"><Link className="back-link" to="/shop"><ArrowLeft size={16} />Back to the store</Link><ApiState resource={resource} label="product details">{product && <ProductDetails product={product} />}</ApiState></div>;
 }

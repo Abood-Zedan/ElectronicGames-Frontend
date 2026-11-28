@@ -5,8 +5,10 @@ import { discount, money } from "../../utils/catalog";
 import { productStock } from "../../utils/bundles";
 import ProductImage from "./ProductImage";
 import PurchaseButton from "./PurchaseButton";
+import ProductBadges from './ProductBadges';
+import ProductStockIndicator from './ProductStockIndicator';
 
-export default function ProductCard({ product, onQuickView, isNew = false }) {
+export default function ProductCard({ product, onQuickView }) {
   const { wishlist, toggleWish } = useStore();
   const wished = wishlist.includes(product.id);
   const saving = discount(product);
@@ -21,11 +23,7 @@ export default function ProductCard({ product, onQuickView, isNew = false }) {
         >
           <ProductImage product={product} />
         </Link>
-        <span
-          className={`product-badge ${isNew ? "new" : saving ? "discount" : ""}`}
-        >
-          {isNew ? "JUST LANDED" : saving ? `−${saving}%` : "TOP PICK"}
-        </span>
+        <ProductBadges product={product} />
         <button
           className={`wishlist-button ${wished ? "is-saved" : ""}`}
           onClick={() => toggleWish(product)}
@@ -42,18 +40,13 @@ export default function ProductCard({ product, onQuickView, isNew = false }) {
       <div className="product-body">
         <span className="product-meta">
           {product.brand}
-          <span>·</span>
+          {product.brand && product.category && <span>{"\u00b7"}</span>}
           {product.category}
         </span>
         <h3>
           <Link to={`/product/${product.id}`}>{product.name}</Link>
         </h3>
-        <span
-          className={`product-availability ${!inStock ? "unavailable" : ""}`}
-        >
-          <span className="stock-dot" />
-          {inStock ? "In stock" : "Out of stock"}
-        </span>
+        <ProductStockIndicator product={product} />
         <div className="product-bottom">
           <div className="price-group">
             <strong>{money(product.price)}</strong>

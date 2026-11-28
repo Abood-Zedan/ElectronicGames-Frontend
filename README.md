@@ -11,6 +11,28 @@ npm.cmd run dev
 
 Open the Local URL printed by Vite. On Windows, `npm.cmd` avoids PowerShell execution-policy restrictions on `npm.ps1`.
 
+## Implementation Reports
+
+Public storefront data now comes from the deployed backend through the centralized Axios client. Configure VITE_API_BASE_URL using .env.example (this workspace has .env.local). See [Phase 1 infrastructure](docs/api-integration.md) and the [Phase 2 integration report](docs/phase2-public-storefront.md) for endpoints, DTO mappings, changed files, test results and remaining backend field gaps. There are no runtime mock catalog imports or mock API fallbacks. Authentication and shopping synchronization remain later phases.
+
+The first two reports are linked above. This chronological index adds the remaining eight links without duplicating those references. Reports describe their respective phases and may contain historical limitations or verification results.
+
+| Report | Description |
+| --- | --- |
+| API Integration | API configuration, centralized Axios transport, error handling, and cancellation. |
+| Phase 2: Public Storefront | API-backed products, categories, brands, banners, Trending Offers, and bundles. |
+| [Phase 3: Products Management](docs/phase3-products-management.md) | Product contracts, DTO mapping, image uploads, mutation handling, and verification. |
+| [Phase 4: Categories Management](docs/phase4-categories-management.md) | Category updates, icon validation/rendering/cleanup, and deletion restrictions. |
+| [Phase 5: Brands Management](docs/phase5-brands-management.md) | Category associations, logos, activation/public visibility, and product relationship safeguards. |
+| [Phase 6: Orders Management](docs/phase6-orders-management.md) | Order filtering, pagination, saved details, statistics, and status-transition actions. |
+| [Phase 7: Customers Management](docs/phase7-customers-management.md) | Role-restricted customer views, account status management, and order history. |
+| [Phase 8: Bundles Management](docs/phase8-bundles-management.md) | Bundle contracts, components, galleries, availability, and version/conflict handling. |
+| [Phase 9: Hero Banners Management](docs/phase9-hero-banners-management.md) | Desktop/mobile images, overlays, CTA validation, activation, and ordering. |
+| [Phase 10: Trending Offers Management](docs/phase10-trending-offers-management.md) | Role-protected offer management, product selection, ordering, and verification. |
+
+
+The historical UI/demo implementation notes below are retained for context; the Phase 2 report describes current data behavior, including empty Azure records and unavailable arrival/category metadata.
+
 ```powershell
 npm.cmd run lint
 npm.cmd test
@@ -23,18 +45,18 @@ npm.cmd run preview
 
 - Original logo extracted without alteration; navy `#101F49` and coral `#EE4C67`; fixed light appearance.
 - Sticky responsive header with a scroll shadow and measured anchor offsets, search, desktop category dropdown, and accessible mobile navigation drawer.
-- Large three-slide hero: smooth timed autoplay, mouse dragging, touch swiping, clickable indicators, keyboard navigation, pause/play.
+- API-driven hero: smooth timed autoplay, mouse dragging, touch swiping, clickable indicators, keyboard navigation, pause/play.
 - Categories and Brands: one row, continuous seamless scrolling, manual mouse/touch movement, no navigation arrows.
 - Automatic movement pauses while hovered, focused, dragged, offscreen, or in a hidden tab. Explicit pause and reduced-motion preferences take precedence. Motion restarts safely after carousel resize/reinitialization.
 - Reusable product cards with images, savings, wishlist toggles, add-to-cart, and accessible Quick View.
-- Eight distinct products in each homepage product section, benefits, Trending Offers, Brands, New Arrivals, newsletter, and footer.
+- Homepage capacity: 8 Featured, 6 Trending Offers and 8 New Arrivals; real records and supported metadata determine actual counts. Benefits, Brands, newsletter and Footer remain.
 - All eleven circular category icons use exact two-tone strokes: #102653 and #EE4C67.
 - Three bundle sets with component image compositions, quantities, separate pricing, savings, derived availability, dedicated detail pages, and stock-aware cart actions.
 - Search and catalog pages with URL-based category, brand, budget, offer, and sorting filters.
 - Brand pages with subcategory links and product detail pages.
 - Cart quantities, removal, subtotal, wishlist, empty states, local persistence, and toast feedback. Regular items and overlapping bundles consume the same component inventory.
 - Each bundle is one cart/order-summary line, preserving per-set component quantities and multiplied order quantities.
-- Mock asynchronous catalog service with skeleton, error, retry, and cancellation behavior.
+- Independent public domain services with skeleton, empty, error, scoped retry and cancellation behavior.
 - Informational footer dialogs and honest newsletter/account placeholders.
 
 ## Architecture

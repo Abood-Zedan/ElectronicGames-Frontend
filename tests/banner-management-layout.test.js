@@ -1,0 +1,12 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import { readFileSync } from 'node:fs';
+import { createRequire } from 'node:module';
+const tree=createRequire(import.meta.url)('postcss').parse(readFileSync(new URL('../src/styles/dashboard/banner-management.css',import.meta.url),'utf8'));
+function value(selector,property,width,reduced=false){let result;tree.walkRules(rule=>{if(!rule.selectors.includes(selector))return;for(let parent=rule.parent;parent;parent=parent.parent){if(parent.type!=='atrule'||parent.name!=='media')continue;if(parent.params.includes('prefers-reduced-motion')&&!reduced)return;for(const[,kind,size]of parent.params.matchAll(/(min|max)-width:\s*(\d+)px/g))if(kind==='max'?width>+size:width<+size)return;}rule.walkDecls(property,d=>{result=d.value;});});return result;}
+for(const width of [320,375,390,428,768,1024,1440])test(`Banner layout contains previews and controls at ${width}px`,()=>{
+  assert.equal(value('.banner-management','min-width',width),'0');assert.equal(value('.banner-management-card','min-width',width),'0');assert.equal(value('.banner-management-cards','grid-template-columns',width),width<=1100?'minmax(0,1fr)':'repeat(2,minmax(0,1fr))');assert.equal(value('.banner-management-filters','grid-template-columns',width),width<=768?'minmax(0,1fr)':'2fr 1fr 1fr');assert.equal(value('.banner-preview.mobile','width',width),'min(100%,320px)');assert.equal(value('.banner-image img','object-fit',width),'contain');assert.equal(value('.banner-preview.mobile .banner-preview-copy','grid-row',width),'2');assert.equal(value('.banner-row-actions','flex-wrap',width),'wrap');
+});
+test('Banner styles preserve brand, focus, content positioning and reduced motion without global rules',()=>{
+  assert.equal(value('.banner-management-button','background',1440),'#101f49');assert.equal(value('.banner-management-button:hover:not(:disabled)','border-color',1440),'#ee4c67');assert.equal(value('.banner-management-button','transition',1440,true),'none');assert.equal(value('.banner-preview[data-content-position=right] .banner-preview-copy','grid-column',1440),'2');assert.equal(value('.banner-preview[data-content-position=center] .banner-preview-copy','text-align',1440),'center');let focus=false;tree.walkRules(rule=>{if(rule.selector.includes(':focus-visible'))focus=true;assert(rule.selectors.every(selector=>selector.startsWith('.banner-')),'Styles are scoped to banners');});assert(focus);
+});

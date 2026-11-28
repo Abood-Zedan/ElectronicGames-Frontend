@@ -8,11 +8,11 @@ import {
   Menu,
   Search,
   ShoppingBag,
-  UserRound,
 } from "lucide-react";
-import { categories } from "../../mocks/catalog";
+import { usePublicCatalog } from "../../context/PublicCatalogContext";
 import { useStore } from "../../context/StoreContext";
 import Modal from "../ui/Modal";
+import HeaderAccount from "./HeaderAccount";
 
 export function Logo({ onClick, label = "ElectronicGames home" }) {
   return (
@@ -83,12 +83,21 @@ export default function Header({ openPanel }) {
       navigate("/", { state: { scrollToHomeTop: true } });
     }
   }
+  const catalog = usePublicCatalog();
+  const categories = catalog.categories.data || [];
+  const accessories = String(categories.find(category => category.name === "Accessories")?.id || "Accessories");
   const links = [
     { title: "PlayStation", brand: "PlayStation" },
     { title: "Xbox", brand: "Xbox" },
     { title: "Nintendo", brand: "Nintendo" },
     { title: "PC Gaming", brand: "Logitech" },
-  ];
+  ].map((link) => {
+    const apiBrand = (catalog.brands.data || []).find(b => b.name === link.brand);
+    const brandId = Number.isSafeInteger(apiBrand?.id) && apiBrand.id > 0
+      ? apiBrand.id
+      : null;
+    return { ...link, brandId, to: brandId === null ? "/shop" : `/shop?brand=${brandId}` };
+  });
   const searchParams = new URLSearchParams(location.search);
   const isShopLinkActive = ({ brand, category, offers } = {}) =>
     location.pathname === "/shop" &&
@@ -146,13 +155,7 @@ export default function Header({ openPanel }) {
             </button>
           </form>
           <div className="header-actions">
-            <button
-              onClick={() => openPanel("account")}
-              className="header-action account-action"
-            >
-              <UserRound />
-              <span>Account</span>
-            </button>
+            <HeaderAccount />
             <button
               onClick={() => openPanel("wishlist")}
               className="header-action"
@@ -209,13 +212,13 @@ export default function Header({ openPanel }) {
                 </Link>
                 {categories.map((category) => (
                   <Link
-                    key={category}
-                    to={`/shop?category=${encodeURIComponent(category)}`}
+                    key={category.id}
+                    to={`/shop?category=${category.id}`}
                     className={
-                      isShopLinkActive({ category }) ? "nav-link-active" : ""
+                      isShopLinkActive({ category: String(category.id) }) ? "nav-link-active" : ""
                     }
                     aria-current={
-                      isShopLinkActive({ category }) ? "page" : undefined
+                      isShopLinkActive({ category: String(category.id) }) ? "page" : undefined
                     }
                     onClick={(event) =>
                       event.currentTarget
@@ -223,7 +226,7 @@ export default function Header({ openPanel }) {
                         .removeAttribute("open")
                     }
                   >
-                    {category}
+                    {category.name}
                     <ArrowUpRight size={13} />
                   </Link>
                 ))}
@@ -233,28 +236,28 @@ export default function Header({ openPanel }) {
               {links.map((link) => (
                 <Link
                   key={link.title}
-                  to={`/shop?brand=${link.brand}`}
+                  to={link.to}
                   className={
-                    isShopLinkActive({ brand: link.brand })
+                    link.brandId !== null && isShopLinkActive({ brand: String(link.brandId) })
                       ? "nav-link-active"
                       : ""
                   }
                   aria-current={
-                    isShopLinkActive({ brand: link.brand }) ? "page" : undefined
+                    link.brandId !== null && isShopLinkActive({ brand: String(link.brandId) }) ? "page" : undefined
                   }
                 >
                   {link.title}
                 </Link>
               ))}
               <Link
-                to="/shop?category=Accessories"
+                to={`/shop?category=${accessories}`}
                 className={
-                  isShopLinkActive({ category: "Accessories" })
+                  isShopLinkActive({ category: accessories })
                     ? "nav-link-active"
                     : ""
                 }
                 aria-current={
-                  isShopLinkActive({ category: "Accessories" })
+                  isShopLinkActive({ category: accessories })
                     ? "page"
                     : undefined
                 }
@@ -308,7 +311,7 @@ export default function Header({ openPanel }) {
           {links.map((link) => (
             <Link
               key={link.title}
-              to={`/shop?brand=${link.brand}`}
+              to={link.to}
               onClick={() => setMobileOpen(false)}
             >
               {link.title}
@@ -319,11 +322,11 @@ export default function Header({ openPanel }) {
             <summary>Shop by category</summary>
             {categories.map((category) => (
               <Link
-                key={category}
-                to={`/shop?category=${encodeURIComponent(category)}`}
+                key={category.id}
+                to={`/shop?category=${category.id}`}
                 onClick={() => setMobileOpen(false)}
               >
-                {category}
+                {category.name}
               </Link>
             ))}
           </details>

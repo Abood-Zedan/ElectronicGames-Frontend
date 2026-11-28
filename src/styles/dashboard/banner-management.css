@@ -1,0 +1,71 @@
+.banner-management { display: grid; gap: 24px; min-width: 0; color: #101f49; }
+.banner-management-heading, .banner-heading-actions, .banner-row-actions, .banner-form-actions { display: flex; align-items: center; flex-wrap: wrap; gap: 12px; justify-content: space-between; }
+.banner-management-heading h1 { margin: 10px 0; font-size: 28px; font-weight: 750; }
+.banner-management-heading p, .banner-management-note, .banner-previews > p { color: #58606f; font-size: 12px; line-height: 1.7; }
+.banner-management-button { display: inline-flex; align-items: center; justify-content: center; gap: 8px; min-height: 40px; padding: 10px 14px; border: 1px solid transparent; border-radius: 8px; background: #101f49; color: #fff; font-size: 12px; font-weight: 600; cursor: pointer; transition: border-color 150ms ease, background-color 150ms ease; }
+.banner-management-button.secondary { background: #fff; color: #101f49; border-color: #dde0e5; }
+.banner-management-button:hover:not(:disabled) { border-color: #ee4c67; background: #102653; color: #fff; }
+.banner-management button:disabled, .banner-management-form button:disabled, .banner-management-confirmation button:disabled { opacity: .55; cursor: not-allowed; }
+.banner-management-panel { min-width: 0; padding: 22px; border: 1px solid #dde0e5; border-radius: 14px; background: #fff; }
+.banner-management-filters, .banner-form-row { display: grid; grid-template-columns: 2fr 1fr 1fr; gap: 14px; }
+.banner-form-row { grid-template-columns: repeat(2,minmax(0,1fr)); }
+.banner-management-filters label, .banner-management-form label { display: flex; flex-direction: column; gap: 8px; min-width: 0; font-size: 12px; font-weight: 600; }
+.banner-management-filters :is(input,select), .banner-management-form :is(input:not([type=checkbox]),select,textarea) { width: 100%; min-width: 0; min-height: 42px; padding: 10px; border: 1px solid #bcc1c9; border-radius: 7px; color: #101f49; background: #fff; font: inherit; font-weight: 400; }
+.banner-management-form textarea { resize: vertical; min-height: 85px; }
+.banner-management-form input[type=file] { overflow: hidden; }
+.banner-management-form [aria-invalid=true] { border-color: #ee4c67; }
+.banner-management-form fieldset { display: grid; gap: 16px; padding: 0; margin: 0; min-width: 0; border: 0; }
+.banner-management-form .banner-checkbox { flex-direction: row; align-items: center; min-height: 40px; }
+.banner-checkbox input { width: 18px; height: 18px; accent-color: #101f49; }
+.banner-management-count { margin: 20px 0; font-size: 12px; font-weight: 600; }
+.banner-management-cards { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 20px; }
+.banner-management-card { min-width: 0; padding: 16px; border: 1px solid #dde0e5; border-radius: 12px; overflow-wrap: anywhere; }
+.banner-management-card h2 { margin: 14px 0 8px; font-size: 18px; font-weight: 700; }
+.banner-management-card > p { font-size: 13px; line-height: 1.6; }
+.banner-card-images { display: grid; grid-template-columns: minmax(0,2fr) minmax(0,1fr); gap: 12px; }
+.banner-card-images > div { min-width: 0; }
+.banner-card-images > div > span { font-size: 11px; color: #58606f; }
+.banner-image { position: relative; display: grid; place-items: center; width: 100%; height: 100%; min-height: 80px; overflow: hidden; border-radius: 8px; background: #f5f6f8; }
+.banner-image img { width: 100%; height: 100%; max-height: 160px; object-fit: contain; }
+.banner-image > span { padding: 12px; color: #58606f; font-size: 11px; text-align: center; }
+.banner-image-loading { position: absolute; inset: 0; display: grid; place-items: center; background: #f5f6f8; }
+.banner-management :is(dl), .banner-management-details dl { margin: 16px 0; display: grid; gap: 10px; font-size: 12px; }
+.banner-management dl > div, .banner-management-details dl > div { display: grid; grid-template-columns: 90px minmax(0,1fr); gap: 12px; }
+.banner-management dt, .banner-management-details dt { color: #58606f; }
+.banner-management dd, .banner-management-details dd { margin: 0; overflow-wrap: anywhere; }
+.banner-row-actions { justify-content: flex-start; gap: 8px; }
+.banner-row-actions button { padding: 8px 10px; }
+.banner-management-empty { padding: 32px 0; text-align: center; font-size: 13px; }
+.banner-management-empty h2 { font-size: 20px; font-weight: 700; }
+.banner-management-feedback, .banner-management-error { padding: 14px; border: 1px solid #dde0e5; border-radius: 8px; background: #fff; font-size: 13px; overflow-wrap: anywhere; }
+.banner-management-error { border-color: #ee4c67; margin: 12px 0; color: #101f49; }
+.banner-field-error { font-size: 12px; color: #101f49; }
+.banner-management-loading { display: grid; gap: 14px; padding: 16px 0; }
+.banner-management-loading span { height: 80px; border: 1px solid #dde0e5; border-radius: 8px; background: #f5f6f8; }
+.banner-form-actions { margin-top: 24px; justify-content: flex-end; }
+.banner-management-form, .banner-management-details, .banner-management-confirmation { min-width: 0; color: #101f49; overflow-wrap: anywhere; }
+.banner-management-confirmation p { font-size: 13px; line-height: 1.8; }
+.banner-previews { display: grid; gap: 14px; min-width: 0; margin: 24px 0; }
+.banner-previews h3 { font-size: 16px; font-weight: 700; }
+.banner-preview { min-width: 0; margin: 0; }
+.banner-preview figcaption { margin-bottom: 8px; font-size: 12px; color: #58606f; }
+.banner-preview-scene { display: grid; grid-template-columns: minmax(0,1fr) minmax(0,1fr); align-items: center; gap: 14px; min-height: 220px; padding: 20px; border-radius: 14px; background: linear-gradient(120deg,#101f49,#102653); color: #fff; }
+.banner-preview-scene .banner-image { grid-column: 2; grid-row: 1; background: transparent; }
+.banner-preview-copy { grid-column: 1; grid-row: 1; min-width: 0; overflow-wrap: anywhere; }
+.banner-preview-copy h4 { font-size: 22px; font-weight: 700; line-height: 1.2; }
+.banner-preview-copy p { margin: 12px 0; font-size: 13px; line-height: 1.7; }
+.banner-preview-cta { display: inline-flex; margin-top: 12px; padding: 10px 14px; border-radius: 8px; background: #101f49; border: 1px solid #ee4c67; color: #fff; font-size: 12px; }
+.banner-preview[data-content-position=right] .banner-preview-copy { grid-column: 2; text-align: right; }
+.banner-preview[data-content-position=right] .banner-image { grid-column: 1; }
+.banner-preview[data-content-position=center] .banner-preview-scene { grid-template-columns: minmax(0,1fr); }
+.banner-preview[data-content-position=center] .banner-preview-copy { grid-column: 1; grid-row: 1; text-align: center; }
+.banner-preview[data-content-position=center] .banner-image { grid-column: 1; grid-row: 2; }
+.banner-preview.mobile { width: min(100%,320px); }
+.banner-preview.mobile .banner-preview-scene { grid-template-columns: minmax(0,1fr); padding: 16px; }
+.banner-preview.mobile .banner-image { grid-column: 1; grid-row: 1; }
+.banner-preview.mobile .banner-preview-copy { grid-column: 1; grid-row: 2; }
+.banner-management :is(button,input,select):focus-visible, .banner-management-form :is(button,input,textarea,select):focus-visible, .banner-management-confirmation button:focus-visible { outline: 2px solid #101f49; outline-offset: 3px; }
+@media (max-width: 1100px) { .banner-management-cards { grid-template-columns: minmax(0,1fr); } }
+@media (max-width: 768px) { .banner-management-panel { padding: 16px; } .banner-management-filters { grid-template-columns: minmax(0,1fr); } }
+@media (max-width: 480px) { .banner-management-heading h1 { font-size: 24px; } .banner-heading-actions { width: 100%; } .banner-form-row { grid-template-columns: minmax(0,1fr); } .banner-preview.desktop .banner-preview-scene { padding: 12px; gap: 8px; } .banner-preview-copy h4 { font-size: 18px; } }
+@media (prefers-reduced-motion: reduce) { .banner-management-button { transition: none; } }

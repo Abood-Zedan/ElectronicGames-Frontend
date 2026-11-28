@@ -1,0 +1,3 @@
+// Local test DTOs, never runtime fallback data.
+export const trendingProductDtos = [21,22,23,24].map((id, index) => ({ id, brandId: null, name: ['Console offer','Controller offer','Headset offer','Zero-stock product'][index], description: 'Backend product description', price: [199.99,80.5,100,50][index], discount: [10,0,25,0][index], quantity: [3,0,8,0][index], condition: 1, mainImageUrl: index === 3 ? null : `https://egfixture.blob.core.windows.net/storefront-media/products/${id}.png`, subImagesUrl: [] }));
+export const trendingOfferDtos = trendingProductDtos.slice(0,3).map((product, index) => ({ displayOrder: index + 1, product }));

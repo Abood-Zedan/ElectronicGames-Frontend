@@ -13,10 +13,81 @@ import {
   createStoreReducer,
   initialStore,
   sanitizeStore,
+  getWishlistItems,
 } from "../src/utils/store.js";
 const reduce = createStoreReducer(products, bundles);
 const starterKey = bundleCartKey("playstation-starter");
 const deskKey = bundleCartKey("desk-essentials");
+
+test("bundle wishlist toggles share product state without changing cart or duplicating entries", () => {
+  let state = reduce(initialStore, { type: "add", id: "ps5" });
+  state = reduce(state, { type: "wish", id: "ps5" });
+  state = reduce(state, { type: "wish", id: starterKey });
+  assert.deepEqual(state.wishlist, ["ps5", starterKey]);
+  const cart = state.cart;
+  for (let i = 0; i < 4; i++) {
+    state = reduce(state, { type: "wish", id: starterKey });
+    assert.equal(new Set(state.wishlist).size, state.wishlist.length);
+    assert.equal(state.cart, cart);
+  }
+  assert.deepEqual(state.wishlist, ["ps5", starterKey]);
+  state = reduce(state, { type: "wish", id: starterKey });
+  assert.deepEqual(state.wishlist, ["ps5"]);
+  assert.equal(reduce(state, { type: "wish", id: "bundle:missing" }), state);
+});
+
+test("mixed wishlist persistence preserves bundles, removes duplicates and rejects stale keys", () => {
+  const unavailableKey = bundleCartKey("dual-display");
+  const state = sanitizeStore(
+    JSON.parse(
+      JSON.stringify({
+        cart: { ps5: 2 },
+        wishlist: [
+          "mouse",
+          starterKey,
+          starterKey,
+          unavailableKey,
+          "missing",
+          "bundle:missing",
+        ],
+      }),
+    ),
+    products,
+    bundles,
+  );
+  assert.deepEqual(state.wishlist, ["mouse", starterKey, unavailableKey]);
+  assert.deepEqual(state.cart, { ps5: 2 });
+  assert.deepEqual(
+    sanitizeStore(JSON.parse(JSON.stringify(state)), products, bundles),
+    state,
+  );
+  const items = getWishlistItems(state.wishlist, products, bundles);
+  assert.equal(items[0].type, "product");
+  assert.equal(items[1].type, "bundle");
+  assert.equal(items[1].key, starterKey);
+  assert.equal(items[1].price, bundles[0].price);
+  assert.equal(items[1].description, bundles[0].description);
+  assert.deepEqual(
+    items[1].components,
+    resolveBundle(bundles[0], products).components,
+  );
+  assert.equal(items[2].available, false);
+});
+
+test("namespaced wishlist keys distinguish bundles from products with the same id", () => {
+  const catalog = [{ ...products[0], id: bundles[0].id }];
+  const reducer = createStoreReducer(catalog, bundles);
+  let state = reducer(initialStore, { type: "wish", id: bundles[0].id });
+  state = reducer(state, { type: "wish", id: starterKey });
+  assert.deepEqual(state.wishlist, [bundles[0].id, starterKey]);
+  const items = getWishlistItems(state.wishlist, catalog, bundles);
+  assert.deepEqual(
+    items.map((item) => item.type),
+    ["product", "bundle"],
+  );
+  state = reducer(state, { type: "wish", id: starterKey });
+  assert.deepEqual(state.wishlist, [bundles[0].id]);
+});
 
 test("bundle price and savings use actual separate-product prices", () => {
   const starter = resolveBundle(bundles[0], products);

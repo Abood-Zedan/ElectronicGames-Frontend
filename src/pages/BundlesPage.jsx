@@ -1,23 +1,27 @@
 import { Link, useParams } from "react-router";
 import { ArrowLeft } from "lucide-react";
-import { resolveBundle } from "../utils/bundles";
+import { useCallback, useEffect, useState } from 'react';
+import { usePublicCatalog } from '../context/PublicCatalogContext';
+import useApiResource from '../hooks/useApiResource';
+import ApiState from '../components/ui/ApiState';
 import { money } from "../utils/catalog";
 import { useStore } from "../context/StoreContext";
 import BundleCard from "../components/product/BundleCard";
-import BundleImage from "../components/product/BundleImage";
+import BundleGallery from "../components/product/BundleGallery";
+import ProductImage from "../components/product/ProductImage";
 import PurchaseButton from "../components/product/PurchaseButton";
 
-export default function BundlesPage({ products, bundles, loading }) {
+export default function BundlesPage() {
   const { id } = useParams();
   const { getAvailableQuantity } = useStore();
-  const resolved = bundles.map((bundle) => resolveBundle(bundle, products));
-  const bundle = resolved.find((item) => item.id === id);
-  if (loading)
-    return (
-      <div className="container empty-results" role="status">
-        Finding your next set…
-      </div>
-    );
+  const { services, rememberBundles } = usePublicCatalog();
+  const [page, setPage] = useState(1);
+  const load = useCallback(signal => id ? services.bundleService.getBundle(id, { signal }) : services.bundleService.getBundles({ signal, page }), [id, services, page]);
+  const resource = useApiResource(load);
+  const resolved = id ? [] : resource.data?.items || [];
+  const bundle = id ? resource.data : null;
+  useEffect(() => { if (resource.data) rememberBundles(id ? [resource.data] : resource.data.items); }, [resource.data, id, rememberBundles]);
+  if (resource.loading || resource.error) return <div className="container"><ApiState resource={resource} label="bundles" /></div>;
   if (id && !bundle)
     return (
       <div className="container empty-results">
@@ -42,11 +46,12 @@ export default function BundlesPage({ products, bundles, loading }) {
             together.
           </p>
         </div>
-        <div className="bundle-grid">
+        <ApiState resource={{ ...resource, data: resolved }} label="bundles" empty="No bundles yet."><div className="bundle-grid">
           {resolved.map((item) => (
             <BundleCard bundle={item} key={item.id} />
           ))}
-        </div>
+        </div></ApiState>
+        {resource.data.totalCount > resource.data.pageSize && <div className="results-heading"><button className="text-button" disabled={page <= 1} onClick={() => setPage(page - 1)}>Previous</button><span>Page {page}</span><button className="text-button" disabled={page * resource.data.pageSize >= resource.data.totalCount} onClick={() => setPage(page + 1)}>Next</button></div>}
       </div>
     );
   const canAdd = bundle.available && getAvailableQuantity(bundle) > 0;
@@ -57,7 +62,7 @@ export default function BundlesPage({ products, bundles, loading }) {
         All bundles
       </Link>
       <div className="bundle-detail">
-        <BundleImage bundle={bundle} />
+        <BundleGallery bundle={bundle} />
         <div className="details-copy">
           <span className="eyebrow">ELECTRONICGAMES · BETTER TOGETHER</span>
           <h1>{bundle.name}</h1>
@@ -66,6 +71,7 @@ export default function BundlesPage({ products, bundles, loading }) {
           <ul className="bundle-components">
             {bundle.components.map(({ productId, product, quantity }) => (
               <li key={productId}>
+                <span className="bundle-component-thumbnail"><ProductImage product={product || { name: 'Product unavailable' }} compact decorative width={48} height={48} /></span>
                 <span className="component-quantity">{quantity}×</span>
                 {product ? (
                   <Link to={"/product/" + productId}>{product.name}</Link>
@@ -79,11 +85,11 @@ export default function BundlesPage({ products, bundles, loading }) {
             <strong>{money(bundle.price)}</strong>
             {bundle.savings > 0 && (
               <>
-                <del aria-label="Price bought separately">
+                {bundle.combinedPrice != null && <del aria-label="Price bought separately">
                   {money(bundle.combinedPrice)}
-                </del>
+                </del>}
                 <span>
-                  Save {money(bundle.savings)} ({bundle.savingPercent}%)
+                  Save {money(bundle.savings)} {bundle.savingPercent != null && <>({bundle.savingPercent}%)</>}
                 </span>
               </>
             )}
@@ -91,7 +97,7 @@ export default function BundlesPage({ products, bundles, loading }) {
           <span className={`availability ${!canAdd ? "unavailable" : ""}`}>
             <span className="stock-dot" />
             {!bundle.available
-              ? "Currently unavailable"
+              ? bundle.availabilityLabel || "Currently unavailable"
               : canAdd
                 ? "In stock"
                 : "Available sets are in your cart"}
@@ -105,9 +111,6 @@ export default function BundlesPage({ products, bundles, loading }) {
             disabled={!canAdd}
             label="Add bundle to cart"
           />
-          <small className="demo-note">
-            Demo pricing and stock. This set stays together as one cart item.
-          </small>
         </div>
       </div>
     </div>

@@ -7,15 +7,18 @@ export default function Modal({
   title,
   description,
   drawer = false,
+  preventClose = false,
   children,
 }) {
   const returnFocus = useRef(null);
   return (
-    <Dialog.Root open={open} onOpenChange={onOpenChange}>
+    <Dialog.Root open={open} onOpenChange={value => { if (!preventClose) onOpenChange(value); }}>
       <Dialog.Portal>
         <Dialog.Overlay className="modal-overlay" />
         <Dialog.Content
           className={drawer ? "modal-content drawer" : "modal-content"}
+          onEscapeKeyDown={event => { if (preventClose) event.preventDefault(); }}
+          onInteractOutside={event => { if (preventClose) event.preventDefault(); }}
           onOpenAutoFocus={() => {
             returnFocus.current = document.activeElement;
           }}
@@ -28,7 +31,7 @@ export default function Modal({
         >
           <div className="modal-heading">
             <Dialog.Title>{title}</Dialog.Title>
-            <Dialog.Close className="icon-button" aria-label="Close dialog">
+            <Dialog.Close className="icon-button" aria-label="Close dialog" disabled={preventClose}>
               <X size={22} />
             </Dialog.Close>
           </div>

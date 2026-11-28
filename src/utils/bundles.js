@@ -9,6 +9,7 @@ export function productStock(product) {
 
 // Normalize repeated component references so stock is never counted twice.
 export function resolveBundle(definition, products) {
+  if (definition.source === "api") return definition;
   const quantities = new Map();
   let valid =
     Array.isArray(definition.components) && definition.components.length > 0;
@@ -64,6 +65,7 @@ export function resolveBundle(definition, products) {
 }
 
 function itemRequirements(key, products, bundles) {
+  key = String(key);
   if (key.startsWith("bundle:")) {
     const definition = bundles.find(
       (bundle) => bundleCartKey(bundle.id) === key,
@@ -77,8 +79,8 @@ function itemRequirements(key, products, bundles) {
         }))
       : null;
   }
-  return products.some((product) => product.id === key)
-    ? [{ productId: key, quantity: 1 }]
+  return products.some((product) => String(product.id) === String(key))
+    ? [{ productId: products.find(product => String(product.id) === key).id, quantity: 1 }]
     : null;
 }
 
@@ -88,7 +90,7 @@ export function getMaximumCartQuantity(key, cart, products, bundles) {
   if (!requirements) return 0;
   const reserved = new Map();
   for (const [otherKey, count] of Object.entries(cart)) {
-    if (otherKey === key || !Number.isInteger(count) || count <= 0) continue;
+    if (otherKey === String(key) || !Number.isInteger(count) || count <= 0) continue;
     for (const component of itemRequirements(otherKey, products, bundles) ||
       []) {
       reserved.set(
@@ -101,6 +103,7 @@ export function getMaximumCartQuantity(key, cart, products, bundles) {
     0,
     Math.min(
       MAX_CART_QUANTITY,
+      String(key).startsWith("bundle:") ? (bundles.find(b => bundleCartKey(b.id) === String(key))?.available === false ? 0 : bundles.find(b => bundleCartKey(b.id) === String(key))?.availableQuantity ?? Infinity) : Infinity,
       ...requirements.map(({ productId, quantity }) => {
         const stock = productStock(
           products.find((product) => product.id === productId),
@@ -121,7 +124,7 @@ export function getCartLines(cart, products, bundles) {
         ? [{ ...resolveBundle(definition, products), key, quantity }]
         : [];
     }
-    const product = products.find((item) => item.id === key);
+    const product = products.find((item) => String(item.id) === String(key));
     return product ? [{ ...product, type: "product", key, quantity }] : [];
   });
 }
